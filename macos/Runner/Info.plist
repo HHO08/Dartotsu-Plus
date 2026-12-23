@@ -52,10 +52,26 @@
         </dict>
         <dict>
             <key>CFBundleURLName</key>
-            <string>mangayomi</string>
+            <string>stremio</string>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>mangayomi</string>
+                <string>stremio</string>
+            </array>
+        </dict>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>nuvio</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>nuvio</string>
+            </array>
+        </dict>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>seanime</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>seanime</string>
             </array>
         </dict>
         <dict>

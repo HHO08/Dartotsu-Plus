@@ -128,7 +128,26 @@
 
                 <data
                     android:host="add-repo"
-                    android:scheme="mangayomi" />
+                    android:scheme="nuvio" />
+            </intent-filter>
+            <intent-filter android:label="Add Repo">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="add-repo"
+                    android:scheme="seanime" />
+            </intent-filter>
+            <intent-filter android:label="Add Repo">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="stremio" />
             </intent-filter>
             <intent-filter android:label="Add Repo">
                 <action android:name="android.intent.action.VIEW" />

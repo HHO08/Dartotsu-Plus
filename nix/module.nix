@@ -37,7 +37,7 @@ in
       default = true;
       description = ''
         Make Dartotsu the default handler for its link schemes
-        (dartotsu://, mangayomi://, aniyomi://, ...). Only applies to a
+        (dartotsu://, stremio://, aniyomi://, ...). Only applies to a
         package that declares link handling, which is the stable channel.
       '';
     };

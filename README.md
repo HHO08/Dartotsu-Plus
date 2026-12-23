@@ -1,3 +1,7 @@
+> **Dartotsu Plus — unofficial fork.** Original app by [aayush2622](https://github.com/aayush2622/Dartotsu); Stremio, Nuvio and Seanime backends ported from [RyanYuuki/AnymeXExtensionRuntimeBridge](https://github.com/RyanYuuki/AnymeXExtensionRuntimeBridge). Licensed under the same UPL (see LICENSE.md).
+>
+> Changes: removed Mangayomi; added Stremio, Nuvio and Seanime; fixed repeated storage-permission prompts; in-app updates point to this repository.
+
 <div align="right">
   <details>
     <summary>🌐</summary>
@@ -136,7 +140,7 @@ Channels: `stable`, `prerelease` (WebKitGTK 4.1 build, recommended) and `alpha`.
   programs.dartotsu = {
     enable = true;
     channel = "prerelease"; # or "stable" / "alpha"
-    # registerLinkHandlers = true; # default handler for dartotsu://, mangayomi://, ... (stable only)
+    # registerLinkHandlers = true; # default handler for dartotsu://, stremio://, ... (stable only)
   };
 }
 ```

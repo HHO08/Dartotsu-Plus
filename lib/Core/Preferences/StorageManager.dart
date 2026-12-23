@@ -99,8 +99,18 @@ class StorageManager {
     }
   }
 
+  static Future<bool>? _pendingRequest;
+
+  /// Asks at most once per launch. [getDirectory] runs from many places, and
+  /// prompting on each call reopened the system screen over and over (#179).
   static Future<bool> requestPermission() async {
     if (!Platform.isAndroid) return true;
+    if (await hasStoragePermission()) return true;
+    await (_pendingRequest ??= _askPermission());
+    return hasStoragePermission();
+  }
+
+  static Future<bool> _askPermission() async {
 
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     final androidInfo = await deviceInfo.androidInfo;

@@ -22,7 +22,8 @@ abstract class DeepLinkHandler {
 class ExtensionRepoLinks extends DeepLinkHandler {
   @override
   bool matches(Uri uri) =>
-      uri.host == 'add-repo' &&
+      // Stremio add-on links are stremio://<host>/manifest.json.
+      (uri.host == 'add-repo' || uri.scheme.toLowerCase() == 'stremio') &&
       find<ExtensionManager>().managers.any(
         (m) => m.schemes.contains(uri.scheme.toLowerCase()),
       );
