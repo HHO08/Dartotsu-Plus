@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:dartotsu_extension_bridge/dartotsu_extension_bridge.dart'
     hide isar;
@@ -6,6 +7,7 @@ import 'package:isar_community/isar.dart';
 
 import '../../Model/CardStyle.dart';
 import '../ThemeManager/ThemeMode.dart';
+import 'FirstRunDefaults.dart';
 import 'IsarDataClasses/KeyValue/KeyValues.dart';
 import 'Pref.dart';
 import 'StorageManager.dart';
@@ -163,6 +165,16 @@ class PrefManager {
 
     dartotsuPreferences.writeTxnSync(() {
       _kv.clearSync();
+      // No version stored means a fresh install (or a reset).
+      if (current == null && Platform.isAndroid) {
+        for (final e in firstRunDefaults.entries) {
+          _kv.putByKeySync(
+            KeyValue()
+              ..key = e.key
+              ..value = e.value,
+          );
+        }
+      }
       _kv.putByKeySync(
         KeyValue()
           ..key = _schemaVersionKey
